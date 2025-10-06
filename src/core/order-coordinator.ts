@@ -280,6 +280,10 @@ export async function placeTrailingStopOrder(
   if (!enforceMarkPriceGuard(side, activationPrice, guard, log, "动态止盈单")) return;
   const priceTick = opts?.priceTick ?? 0.1;
   const qtyStep = opts?.qtyStep ?? 0.001;
+  
+  // 将小数格式的回调率转换为百分比格式 (币安API要求)
+  const apiCallbackRate = callbackRate * 100; // 0.02 -> 2
+  
   const params: CreateOrderParams = {
     symbol,
     side,
@@ -287,17 +291,21 @@ export async function placeTrailingStopOrder(
     quantity: roundQtyDownToStep(quantity, qtyStep),
     reduceOnly: "true",
     activationPrice: roundDownToTick(activationPrice, priceTick),
-    callbackRate,
+    callbackRate: apiCallbackRate,
     timeInForce: "GTC",
   };
   await deduplicateOrders(adapter, symbol, openOrders, locks, timers, pendings, type, side, log);
   lockOperating(locks, timers, pendings, type, log);
+  
+  // 添加详细的调试日志
+  log("debug", `动态止盈参数详情: callbackRate=${callbackRate} -> API格式=${apiCallbackRate}%`);
+  
   try {
     const order = await adapter.createOrder(params);
     pendings[type] = String(order.orderId);
     log(
       "order",
-      `挂动态止盈单: ${side} activation=${params.activationPrice} callbackRate=${callbackRate}`
+      `挂动态止盈单: ${side} activation=${params.activationPrice} callbackRate=${apiCallbackRate}%`
     );
     return order;
   } catch (err) {

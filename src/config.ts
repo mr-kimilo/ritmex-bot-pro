@@ -43,7 +43,7 @@ export const tradingConfig: TradingConfig = {
   tradeAmount: parseNumber(process.env.TRADE_AMOUNT, 0.001),
   lossLimit: parseNumber(process.env.LOSS_LIMIT, 0.03),
   trailingProfit: parseNumber(process.env.TRAILING_PROFIT, 0.2),
-  trailingCallbackRate: parseNumber(process.env.TRAILING_CALLBACK_RATE, 0.2),
+  trailingCallbackRate: parseNumber(process.env.TRAILING_CALLBACK_RATE, 0.02),
   profitLockTriggerUsd: parseNumber(process.env.PROFIT_LOCK_TRIGGER_USD, 0.1),
   profitLockOffsetUsd: parseNumber(process.env.PROFIT_LOCK_OFFSET_USD, 0.05),
   pollIntervalMs: parseNumber(process.env.POLL_INTERVAL_MS, 500),

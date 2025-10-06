@@ -43,23 +43,53 @@ cp config/.env.example config/.env
 }
 ```
 
+### 🚀 Quick Start: BNB Leverage Trading
+
+For immediate 10x leverage BNB trading with optimized risk management:
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Configure API keys (see above)
+
+# 3. Start BNB 10x leverage trading
+npm run start:bnb-sol
+
+# 4. Select strategy when prompted:
+#    Choose "1" for Trend Following (SMA30) - Recommended for beginners
+#    Choose "2" for Enhanced Trend (Redis+KDJ/RSI) - Advanced users with Redis
+
+# 5. Monitor your trading:
+#    ✅ Wallet: 80 USDT
+#    ✅ Margin Used: ~$12.18 (15.2%)
+#    ✅ Available: ~$67.82 (84.8%)
+#    ✅ Max Daily Loss: ~$8 (10%)
+```
+
+**⚠️ Important**: The BNB leverage configuration assumes:
+- 80 USDT wallet balance
+- BNB price around $1218
+- 10x leverage with conservative risk management
+- Automatic liquidation protection at 20% BNB decline
+
 ## 🎯 Multi-Instance Trading
 
 ### Available Commands
 
 #### Start Trading Instances
 ```bash
-# BNB Account - SOL Trading
-npm run start:bnb-sol
+# BNB Account - BNB Trading (10x Leverage)
+npm run start:bnb-sol          # Uses config/.env.bnb.sol → BNBUSDT trading
 
 # BNB Account - ASTER Trading  
-npm run start:bnb-aster
+npm run start:bnb-aster        # Uses config/.env.bnb.aster → ASTERUSDT trading
 
 # Dedicated SOL Account
-npm run start:sol
+npm run start:sol              # Uses config/.env.sol → SOLUSDT trading
 
-# Dedicated BNB Account
-npm run start:bnb
+# Dedicated BNB Account  
+npm run start:bnb              # Uses config/.env.bnb → ASTERUSDT trading
 ```
 
 **✨ New Feature**: All multi-instance commands now include an interactive strategy selection menu:
@@ -88,12 +118,12 @@ npm run test:config
 
 ### Configuration Files
 
-| Instance | Config File | Trading Pair | API Used |
-|----------|-------------|--------------|----------|
-| BNB-SOL | `config/.env.bnb.sol` | SOLUSDT | BNB Secondary API |
-| BNB-ASTER | `config/.env.bnb.aster` | ASTERUSDT | BNB Primary API |
-| SOL | `config/.env.sol` | SOLUSDT | SOL Dedicated Account |
-| BNB | `config/.env.bnb` | ASTERUSDT | BNB Primary API |
+| Instance | Config File | Trading Pair | API Used | Leverage | Notes |
+|----------|-------------|--------------|----------|----------|-------|
+| BNB-SOL | `config/.env.bnb.sol` | **BNBUSDT** | BNB Secondary API | **10x** | **Updated: Now trades BNB with optimized parameters** |
+| BNB-ASTER | `config/.env.bnb.aster` | ASTERUSDT | BNB Primary API | - | BNB account ASTER trading |
+| SOL | `config/.env.sol` | SOLUSDT | SOL Dedicated Account | - | Dedicated SOL account |
+| BNB | `config/.env.bnb` | ASTERUSDT | BNB Primary API | - | BNB main instance |
 
 ### Multi-API Architecture
 
@@ -102,19 +132,59 @@ The bot supports multiple API keys for:
 - **Dedicated accounts**: Separate SOL account with its own API credentials
 - **Load balancing**: Distribute trading load across multiple API keys
 
+### 🎯 High-Leverage Trading Configuration
+
+The **BNB-SOL instance** (`npm run start:bnb-sol`) is specially optimized for high-leverage BNBUSDT trading:
+
+#### **📊 Trading Parameters**
+- **Trading Pair**: BNBUSDT (BNB current price ~$1218)
+- **Leverage**: 10x leverage for balanced risk/reward
+- **Position Size**: 0.1 BNB (~$121.8 notional value)
+- **Margin Requirement**: $12.18 (15.2% of 80U wallet)
+
+#### **🛡️ Risk Management**
+- **Dynamic Stop Loss**: 0.4% (adaptive to market conditions)
+- **Take Profit**: 0.6% target with trailing stop
+- **Liquidation Buffer**: 20% (BNB can drop to ~$974 before forced closure)
+- **Daily Trade Limit**: 30 trades maximum
+
+#### **💰 Profit Potential**
+```bash
+Example: BNB moves +0.6%
+├── Notional Profit: $121.8 × 0.6% = $0.73
+├── Leveraged Profit: $0.73 × 10 = $7.30
+└── ROI: $7.30 ÷ $80 = 9.1% return
+```
+
+#### **⚠️ Risk Example**
+```bash
+Example: BNB moves -0.4% (triggers stop loss)
+├── Notional Loss: $121.8 × 0.4% = $0.49
+├── Leveraged Loss: $0.49 × 10 = $4.90
+└── Impact: $4.90 ÷ $80 = 6.1% loss (manageable)
+```
+
 ## 🛠️ Features
 
 ### Core Trading Features
 - **Trend Following**: SMA-based trend detection and following
-- **Risk Management**: Dynamic stop-loss and take-profit
-- **Fee Protection**: Automatic fee monitoring and limits
-- **Position Management**: Automated position sizing and management
+- **Leveraged Trading**: 10x leverage support with advanced risk management
+- **Dynamic Risk Management**: Adaptive stop-loss and take-profit based on market volatility
+- **Fee Protection**: Automatic fee monitoring and limits (2.2% daily, 0.6% hourly)
+- **Position Management**: Automated position sizing and liquidation protection
 
 ### Advanced Features  
-- **Multi-Instance Support**: Run multiple trading pairs simultaneously
-- **API Key Management**: Centralized API credential management
+- **Multi-Instance Support**: Run multiple trading pairs simultaneously with different leverage settings
+- **API Key Management**: Centralized API credential management with automatic routing
 - **Configuration Routing**: Automatic config file selection based on npm scripts
-- **Enhanced Mode**: Redis-based market analysis and technical indicators
+- **Enhanced Mode**: Redis-based market analysis and technical indicators (KDJ/RSI)
+- **High-Frequency Optimization**: 500ms polling for rapid market response
+
+### Leverage Trading Protection
+- **Liquidation Buffer**: 20% safety margin before forced liquidation
+- **Margin Monitoring**: Real-time margin requirement tracking (15.2% of wallet)
+- **Dynamic Thresholds**: Market volatility-based trigger adjustments (0.8% threshold)
+- **Emergency Stops**: Automatic trading halt on excessive losses
 
 ### Risk Management
 - Dynamic risk calculation based on market conditions
