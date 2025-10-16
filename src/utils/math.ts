@@ -18,6 +18,12 @@ export function decimalsOf(step: number): number {
   return parts[1]?.length || 0;
 }
 
+export function roundToTick(value: number, tick: number): number {
+  if (!Number.isFinite(value) || !Number.isFinite(tick) || tick <= 0) return value;
+  const scaled = Math.round(value / tick) * tick;
+  return Number(scaled.toFixed(Math.max(0, decimalsOf(tick))));
+}
+
 export function isNearlyZero(value: number, epsilon = 1e-5): boolean {
   return Math.abs(value) < epsilon;
 }

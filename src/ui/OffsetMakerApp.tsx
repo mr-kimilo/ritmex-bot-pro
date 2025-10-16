@@ -161,7 +161,7 @@ export function OffsetMakerApp({ onExit }: OffsetMakerAppProps) {
       <Box flexDirection="column" marginBottom={1}>
         <Text color="cyanBright">Offset Maker Strategy Dashboard</Text>
         <Text>
-          交易对: {snapshot.symbol} ｜ 买一价: {formatNumber(topBid, 2)} ｜ 卖一价: {formatNumber(topAsk, 2)} ｜ 点差: {spreadDisplay}
+          交易对: {snapshot.symbol} ｜ 买一价: {formatNumber(topBid, 4)} ｜ 卖一价: {formatNumber(topAsk, 4)} ｜ 点差: {formatNumber(snapshot.spread, 4)} USDT
         </Text>
         <Text>
           买10档累计: {formatNumber(snapshot.buyDepthSum10, 4)} ｜ 卖10档累计: {formatNumber(snapshot.sellDepthSum10, 4)} ｜ 状态: {imbalanceLabel}

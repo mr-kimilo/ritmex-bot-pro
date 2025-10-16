@@ -77,6 +77,6 @@ if defined PID (
     call :startProcess
 )
 
-echo Waiting 5 minutes until next check
-timeout /t 300 /nobreak >nul
+echo Waiting 4 hours until next check
+timeout /t 14400 /nobreak >nul
 goto :mainLoop

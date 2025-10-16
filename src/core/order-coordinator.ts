@@ -1,6 +1,6 @@
 import type { ExchangeAdapter } from "../exchanges/adapter";
 import type { AsterOrder, CreateOrderParams } from "../exchanges/types";
-import { roundDownToTick, roundQtyDownToStep } from "../utils/math";
+import { roundDownToTick, roundQtyDownToStep, roundToTick } from "../utils/math";
 import { isUnknownOrderError } from "../utils/errors";
 import { isOrderPriceAllowedByMark } from "../utils/strategy";
 
@@ -139,7 +139,7 @@ export async function placeOrder(
     side,
     type,
     quantity: roundQtyDownToStep(amount, qtyStep),
-    price: roundDownToTick(price, priceTick),
+    price: roundToTick(price, priceTick),
     timeInForce: "GTX",
   };
   if (reduceOnly) params.reduceOnly = "true";

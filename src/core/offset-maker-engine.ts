@@ -422,6 +422,7 @@ export class OffsetMakerEngine {
         );
       } catch (error) {
         this.tradeLog.push("error", `挂单失败(${target.side} ${target.price}): ${String(error)}`);
+        this.tradeLog.push("debug", `挂单参数: amount=${target.amount}, reduceOnly=${target.reduceOnly}, markPrice=${getPosition(this.accountSnapshot, this.config.symbol).markPrice}`);
       }
     }
   }

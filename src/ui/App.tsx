@@ -67,9 +67,9 @@ export function App() {
     // 如果已经选择了策略或者显示退出确认，不需要自动选择
     if (selected || showExitConfirm) return;
 
-    // 默认选择第4个选项（偏移做市策略）
+    // 默认选择第2个选项（增强趋势策略）
     const timer = setTimeout(() => {
-      const defaultStrategy = STRATEGIES[3]; // 第4个选项
+      const defaultStrategy = STRATEGIES[1]; // 第2个选项
       if (defaultStrategy) {
         setSelected(defaultStrategy);
       }
