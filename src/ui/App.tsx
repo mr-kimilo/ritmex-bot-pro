@@ -51,9 +51,47 @@ export function App() {
   const [cursor, setCursor] = useState(0);
   const [selected, setSelected] = useState<StrategyOption | null>(null);
   const [showExitConfirm, setShowExitConfirm] = useState(false);
+  const [autoSelectTimer, setAutoSelectTimer] = useState<NodeJS.Timeout | null>(null);
+
+  // 设置窗口标题
+  React.useEffect(() => {
+    if (selected) {
+      process.title = `trading-robot - ${selected.label}`;
+    } else {
+      process.title = "trading-robot - 请选择策略";
+    }
+  }, [selected]);
+
+  // 设置自动选择定时器
+  React.useEffect(() => {
+    // 如果已经选择了策略或者显示退出确认，不需要自动选择
+    if (selected || showExitConfirm) return;
+
+    // 默认选择第4个选项（偏移做市策略）
+    const timer = setTimeout(() => {
+      const defaultStrategy = STRATEGIES[3]; // 第4个选项
+      if (defaultStrategy) {
+        setSelected(defaultStrategy);
+      }
+    }, 3000); // 3秒后自动选择
+
+    setAutoSelectTimer(timer);
+
+    return () => {
+      if (autoSelectTimer) {
+        clearTimeout(autoSelectTimer);
+      }
+    };
+  }, [selected, showExitConfirm]);
 
   useInput(
     (input, key) => {
+      // 如果有任何用户输入，清除自动选择定时器
+      if (autoSelectTimer) {
+        clearTimeout(autoSelectTimer);
+        setAutoSelectTimer(null);
+      }
+
       if (selected) return;
       
       if (showExitConfirm) {
