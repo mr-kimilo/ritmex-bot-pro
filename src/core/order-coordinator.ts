@@ -281,18 +281,38 @@ export async function placeTrailingStopOrder(
   const priceTick = opts?.priceTick ?? 0.1;
   const qtyStep = opts?.qtyStep ?? 0.001;
   
-  // 将小数格式的回调率转换为百分比格式 (币安API要求)
-  const apiCallbackRate = callbackRate * 100; // 0.02 -> 2
+  // 验证回调率是否在允许范围内 (0.1% - 5%)
+  let apiCallbackRate = callbackRate * 100; // 0.02 -> 2
+  if (apiCallbackRate < 0.1) {
+    log("error", `回调率 ${apiCallbackRate}% 小于最小值 0.1%，已自动调整`);
+    apiCallbackRate = 0.1;
+  } else if (apiCallbackRate > 5) {
+    log("error", `回调率 ${apiCallbackRate}% 大于最大值 5%，已自动调整`);
+    apiCallbackRate = 5;
+  }
   
+  const roundedQuantity = roundQtyDownToStep(quantity, qtyStep);
+  const roundedActivationPrice = roundDownToTick(activationPrice, priceTick);
+  
+  // 增加详细的参数日志
+  log("info", `动态止盈单参数:
+    - 交易对: ${symbol}
+    - 方向: ${side}
+    - 数量: ${quantity} -> ${roundedQuantity}
+    - 激活价格: ${activationPrice} -> ${roundedActivationPrice}
+    - 回调率: ${apiCallbackRate}%
+    - 价格精度: ${priceTick}
+    - 数量精度: ${qtyStep}`);
+
   const params: CreateOrderParams = {
     symbol,
     side,
     type,
-    quantity: roundQtyDownToStep(quantity, qtyStep),
+    quantity: roundedQuantity,
     reduceOnly: "true",
-    activationPrice: roundDownToTick(activationPrice, priceTick),
+    activationPrice: roundedActivationPrice,
     callbackRate: apiCallbackRate,
-    timeInForce: "GTC",
+    timeInForce: "GTC"
   };
   await deduplicateOrders(adapter, symbol, openOrders, locks, timers, pendings, type, side, log);
   lockOperating(locks, timers, pendings, type, log);
