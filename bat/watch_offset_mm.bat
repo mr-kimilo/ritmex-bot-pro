@@ -16,10 +16,23 @@ REM Function to get PID of OFFSET_MM_A
 :getPID
 echo Checking for trading process...
 set "PID="
-REM Find any window with title starting with "trading-robot"
-for /f "tokens=2" %%a in ('tasklist /v ^| findstr /i "^.*trading-robot.*$"') do (
-    set "PID=%%a"
-    goto :pidFound
+REM 首先尝试从 PID 文件读取
+if exist "%~dp0..\.offset_mm.pid" (
+    set /p PID=<"%~dp0..\.offset_mm.pid"
+    REM 验证 PID 是否有效
+    tasklist /FI "PID eq !PID!" 2>nul | find "!PID!" >nul
+    if errorlevel 1 (
+        echo PID file exists but process not found, cleaning up...
+        del "%~dp0..\.offset_mm.pid"
+        set "PID="
+    )
+)
+REM 如果 PID 文件不存在或无效，尝试通过窗口标题查找
+if not defined PID (
+    for /f "tokens=2" %%a in ('tasklist /v 2^>nul ^| findstr /i "trading-robot"') do (
+        set "PID=%%a"
+        goto :pidFound
+    )
 )
 :pidFound
 if defined PID (

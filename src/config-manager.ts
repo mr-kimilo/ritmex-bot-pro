@@ -30,6 +30,8 @@ export class ConfigManager {
         configFile = './config/.env.bnb.sol';
       } else if (event.includes('bnb-aster')) {
         configFile = './config/.env.bnb.aster';
+      } else if (event.includes('bnb-btc')) {
+        configFile = './config/.env.bnb.btc';
       }
     }
 

@@ -2,7 +2,14 @@
 
 A sophisticated multi-instance cryptocurrency trading bot with support for multiple API keys and trading strategies.
 
-## 🚀 Quick Start
+## � Documentation
+
+- **[Quick Reference](docs/QUICK-REFERENCE.md)** - Essential commands and troubleshooting
+- **[Project Overview (CALLUP)](docs/CALLUP.md)** - Complete feature breakdown and architecture
+- **[Quick Start Guide](docs/QUICK-START.md)** - Installation and setup instructions
+- **[Watcher Fix Report](docs/fixes/WATCHER_FIX.md)** - Process monitoring script fixes (2026-01-03)
+
+## �🚀 Quick Start
 
 ### Prerequisites
 - Node.js 18+ or Bun runtime

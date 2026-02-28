@@ -12,6 +12,7 @@
     "start:sol": "node --import tsx bat/multi-instance-launcher.ts",
     "start:bnb-sol": "node --import tsx bat/multi-instance-launcher.ts",
     "start:bnb-aster": "node --import tsx bat/multi-instance-launcher.ts",
+    "start:bnb-btc": "node --import tsx bat/multi-instance-launcher.ts",
     "start:custom": "node --import tsx bat/multi-instance-launcher.ts",
     "enhanced": "node --import tsx enhanced-demo.ts",
     "enhanced:bun": "bun run enhanced-demo.ts",
@@ -38,6 +39,7 @@
     "ink": "^6.3.1",
     "react": "^19.1.1",
     "redis": "^5.8.2",
+    "undici": "^7.22.0",
     "ws": "^8.18.3"
   }
 }

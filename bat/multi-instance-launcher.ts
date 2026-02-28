@@ -1,8 +1,11 @@
 #!/usr/bin/env node
+// 首先初始化代理配置（必须在其他网络请求之前）
+import '../src/utils/proxy-config-init.ts';
 import { ConfigManager } from '../src/config-manager.ts';
 import { EnhancedTrendEngine } from '../src/core/enhanced-trend-engine.ts';
 import { MakerEngine } from '../src/core/maker-engine.ts';
 import { OffsetMakerEngine } from '../src/core/offset-maker-engine.ts';
+import { WaveEngine } from '../src/core/wave-engine.ts';
 import { AsterExchangeAdapter } from '../src/exchanges/aster-adapter.ts';
 import { ApiCredentialsFactory } from '../src/api-credentials-factory.ts';
 import type { KlineManagerConfig } from '../src/utils/redis-kline-manager.ts';
@@ -50,13 +53,19 @@ const STRATEGY_OPTIONS: StrategyOption[] = [
     name: '偏移做市策略', 
     description: '根据盘口深度自动偏移挂单并在极端不平衡时撤退',
     enhanced: false
+  },
+  {
+    id: 'wave',
+    name: '浪头模式策略',
+    description: '观察15分钟K线，当成交量和价格变化超过平均值3.5倍时追涨杀跌',
+    enhanced: false
   }
 ];
 
 class MultiInstanceLauncher {
   private configManager: ConfigManager;
   private apiCredentialsFactory: ApiCredentialsFactory;
-  private engine?: EnhancedTrendEngine | MakerEngine | OffsetMakerEngine;
+  private engine?: EnhancedTrendEngine | MakerEngine | OffsetMakerEngine | WaveEngine;
   private instanceName: string;
   private rl: readline.Interface;
 
@@ -87,21 +96,61 @@ class MultiInstanceLauncher {
       console.log('');
     });
 
+    const DEFAULT_STRATEGY_INDEX = 4; // 默认选择浪头模式 (索引4 = 第5个选项)
+    const TIMEOUT_SECONDS = 3;
+
     return new Promise((resolve) => {
+      let countdown = TIMEOUT_SECONDS;
+      let answered = false;
+      let countdownInterval: ReturnType<typeof setInterval> | null = null;
+
+      // 倒计时更新
+      const updateCountdown = () => {
+        if (answered) return;
+        process.stdout.write(`\r请输入策略编号 (1-5) [${countdown}秒后默认选择浪头模式]: `);
+        countdown--;
+        if (countdown < 0 && !answered) {
+          answered = true;
+          if (countdownInterval) clearInterval(countdownInterval);
+          console.log('\n⏰ 超时，自动选择浪头模式策略');
+          const defaultStrategy = STRATEGY_OPTIONS[DEFAULT_STRATEGY_INDEX];
+          if (defaultStrategy) resolve(defaultStrategy);
+        }
+      };
+
+      // 开始倒计时
+      updateCountdown();
+      countdownInterval = setInterval(updateCountdown, 1000);
+
       const askStrategy = () => {
-        this.rl.question('请输入策略编号 (1-4): ', (answer) => {
-          const choice = parseInt(answer.trim());
+        this.rl.question('', (answer) => {
+          if (answered) return;
+          answered = true;
+          if (countdownInterval) clearInterval(countdownInterval);
+          
+          const trimmed = answer.trim();
+          if (trimmed === '') {
+            // 直接回车，使用默认
+            console.log('✅ 使用默认策略: 浪头模式');
+            const defaultStrategy = STRATEGY_OPTIONS[DEFAULT_STRATEGY_INDEX];
+            if (defaultStrategy) resolve(defaultStrategy);
+            return;
+          }
+          
+          const choice = parseInt(trimmed);
           if (choice >= 1 && choice <= STRATEGY_OPTIONS.length) {
             const selectedStrategy = STRATEGY_OPTIONS[choice - 1];
             if (selectedStrategy) {
               resolve(selectedStrategy);
             } else {
-              console.log('❌ 无效的选择，请输入 1-4');
-              askStrategy();
+              console.log('❌ 无效的选择，使用默认策略: 浪头模式');
+              const defaultStrategy = STRATEGY_OPTIONS[DEFAULT_STRATEGY_INDEX];
+              if (defaultStrategy) resolve(defaultStrategy);
             }
           } else {
-            console.log('❌ 无效的选择，请输入 1-4');
-            askStrategy();
+            console.log('❌ 无效的选择，使用默认策略: 浪头模式');
+            const defaultStrategy = STRATEGY_OPTIONS[DEFAULT_STRATEGY_INDEX];
+            if (defaultStrategy) resolve(defaultStrategy);
           }
         });
       };
@@ -143,7 +192,7 @@ class MultiInstanceLauncher {
   /**
    * 创建对应的交易引擎
    */
-  private createEngine(strategy: StrategyOption, config: any, exchange: AsterExchangeAdapter): EnhancedTrendEngine | MakerEngine | OffsetMakerEngine {
+  private createEngine(strategy: StrategyOption, config: any, exchange: AsterExchangeAdapter): EnhancedTrendEngine | MakerEngine | OffsetMakerEngine | WaveEngine {
     switch (strategy.id) {
       case 'trend':
         return new EnhancedTrendEngine(
@@ -174,6 +223,14 @@ class MultiInstanceLauncher {
       
       case 'offset-maker':
         return new OffsetMakerEngine(config, exchange);
+      
+      case 'wave':
+        console.log('🌊 浪头模式引擎配置:');
+        console.log(`   检查间隔: ${parseInt(process.env.WAVE_CHECK_INTERVAL_MS || '120000') / 1000}秒`);
+        console.log(`   K线周期: ${process.env.WAVE_KLINE_INTERVAL || '15m'}`);
+        console.log(`   浪头阈值: ${process.env.WAVE_THRESHOLD || '3.5'}倍`);
+        console.log(`   回溯周期: ${process.env.WAVE_LOOKBACK_PERIOD || '5'}根K线`);
+        return new WaveEngine(config, exchange);
       
       default:
         throw new Error(`未知的策略类型: ${strategy.id}`);
@@ -378,12 +435,14 @@ function parseArgs() {
     const event = process.env.npm_lifecycle_event;
     if (event.includes(':bnb') && !event.includes('-')) {
       configFile = './config/.env.bnb';
-    } else if (event.includes(':sol')) {
+    } else if (event.includes(':sol') && !event.includes('-')) {
       configFile = './config/.env.sol';
     } else if (event.includes('bnb-sol')) {
       configFile = './config/.env.bnb.sol';
     } else if (event.includes('bnb-aster')) {
       configFile = './config/.env.bnb.aster';
+    } else if (event.includes('bnb-btc')) {
+      configFile = './config/.env.bnb.btc';
     }
   }
 

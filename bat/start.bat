@@ -13,8 +13,8 @@ echo.
 echo [2] Validate Configuration  
 echo     bat\validate-config.bat
 echo.
-echo [3] Start BNB-SOL Instance
-echo     npm run start:bnb-sol
+echo [3] Start BNB-BTC Instance
+echo     npm run start:bnb-btc
 echo.
 echo [4] Start BNB-ASTER Instance
 echo     npm run start:bnb-aster
@@ -29,7 +29,7 @@ set /p choice=Select an option (0-5):
 
 if "%choice%"=="1" call bat\status.bat & goto :start
 if "%choice%"=="2" call bat\validate-config.bat & goto :start
-if "%choice%"=="3" start "BNB-SOL" cmd /k npm run start:bnb-sol & goto :start
+if "%choice%"=="3" start "BNB-BTC" cmd /k npm run start:bnb-btc & goto :start
 if "%choice%"=="4" start "BNB-ASTER" cmd /k npm run start:bnb-aster & goto :start
 if "%choice%"=="5" npm run test:api & goto :start
 if "%choice%"=="0" goto :exit
