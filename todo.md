@@ -2,3 +2,4 @@
 2.是否启动start.bat可以一段时间自启动，防止内存溢出？是否浪头模式不需要redis？下单或者平单之后调用API /notify/sendMessage，信息在api-info.md,告诉我
 3.关闭正在运行的程序，用.\bat\start_wave_autorestart.bat启动，并测试消息通知，已经添加消息设置和启用通知
 4.设置启动3秒钟选择，没选择默认启动浪头模式。刚刚收到了消息通知，内容编码有问题，[??] ???????? - ??: 2026-02-28 23:30:45，我需要的是当前订单变化情况以及当前账号余额，最近订单的收益。
+5.bug fix,为什么我运行start_wave_autorestart.bat，会反复启动，本来已经成功了，又启动，而且里面有乱码。我将start_wave_autorestart.bat创建了快捷方式在桌面运行的。
