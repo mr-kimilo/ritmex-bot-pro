@@ -101,6 +101,7 @@ export class TrendEngine {
 
   private timer: ReturnType<typeof setInterval> | null = null;
   private processing = false;
+  private disableAutoTrading = false;  // 禁用自动开仓交易（用于WaveEngine等包装器）
   private lastPrice: number | null = null;
   private lastSma30: number | null = null;
   private lastRiskUpdatePrice: number | null = null;  // 最后更新风险参数时的价格
@@ -216,7 +217,12 @@ export class TrendEngine {
 
   private readonly listeners = new Map<TrendEngineEvent, Set<TrendEngineListener>>();
 
-  constructor(private readonly config: TradingConfig, private readonly exchange: ExchangeAdapter) {
+  constructor(
+    private readonly config: TradingConfig, 
+    private readonly exchange: ExchangeAdapter,
+    options?: { disableAutoTrading?: boolean }
+  ) {
+    this.disableAutoTrading = options?.disableAutoTrading ?? false;
     this.tradeLog = createTradeLog(this.config.maxLogEntries);
     this.feeMonitor = new FeeMonitor({
       feeRate: this.config.feeRate,
@@ -602,6 +608,12 @@ export class TrendEngine {
       this.lastPrice = currentPrice;
       return;
     }
+    
+    // 如果禁用了自动交易，跳过开仓逻辑
+    if (this.disableAutoTrading) {
+      return;
+    }
+    
     if (this.openOrders.length > 0 && !this.cancelAllRequested) {
       try {
         await this.exchange.cancelAllOrders({ symbol: this.config.symbol });

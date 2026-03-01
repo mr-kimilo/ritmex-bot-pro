@@ -94,7 +94,8 @@ export class WaveEngine {
   constructor(config: TradingConfig, exchange: ExchangeAdapter) {
     this.config = config;
     this.exchange = exchange;
-    this.baseEngine = new TrendEngine(config, exchange);
+    // 禁用TrendEngine的MA自动交易，仅用于监控和风控
+    this.baseEngine = new TrendEngine(config, exchange, { disableAutoTrading: true });
     
     this.tradeLog = createTradeLog(config.maxLogEntries);
     this.log = (type, msg) => this.tradeLog.push(type, msg);
