@@ -2,22 +2,10 @@
     "check_schedule": "0 0 * * *",
     "trading_hours": [
         {
-            "start": "01:00",
-            "end": "02:00",
+            "start": "13:00",
+            "end": "19:00",
             "timezone": "Asia/Shanghai",
-            "description": "凌晨活跃时段"
-        },
-        {
-            "start": "06:00",
-            "end": "07:00",
-            "timezone": "Asia/Shanghai",
-            "description": "早间活跃时段"
-        },
-        {
-            "start": "12:00",
-            "end": "18:00",
-            "timezone": "Asia/Shanghai",
-            "description": "下午活跃时段"
+            "description": "下午最活跃时段 - 基于30天数据分析"
         }
     ],
     "wave_mode": {
