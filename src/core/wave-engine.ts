@@ -16,6 +16,7 @@ import { getPosition } from "../utils/strategy";
 import { logger } from "../utils/logger";
 import { createTradeLog } from "../state/trade-log";
 import { getNotifyService, type TradeNotifyService } from "../utils/notify-service";
+import { isInTradingHours, isInPriceRange, getPriceRangeInfo, getTradingHoursInfo, getCurrentTimeUTC8 } from "../utils/schedule";
 
 /**
  * 浪头分析结果
@@ -64,6 +65,11 @@ export class WaveEngine {
   private klineInterval = '15m';           // 15分钟K线
   private waveThreshold = 3.5;             // 浪头倍数阈值
   private lookbackPeriod = 5;              // 回溯5根K线
+  private dynamicPullback = 0.20;          // 动态止盈回撤比例 20%
+  
+  // 动态止盈追踪
+  private bestPriceAfterEntry: number | null = null;  // 开仓后的最佳价格
+  private positionDirection: 'LONG' | 'SHORT' | null = null;  // 当前持仓方向
   
   // 状态追踪
   private lastAnalysis: WaveAnalysis | null = null;
@@ -107,6 +113,7 @@ export class WaveEngine {
     this.waveThreshold = parseFloat(process.env.WAVE_THRESHOLD || '3.5');           // 默认3.5倍
     this.lookbackPeriod = parseInt(process.env.WAVE_LOOKBACK_PERIOD || '5');        // 默认5根
     this.klineInterval = process.env.WAVE_KLINE_INTERVAL || '15m';                  // 默认15分钟
+    this.dynamicPullback = parseFloat(process.env.WAVE_DYNAMIC_PULLBACK || '0.20'); // 默认20%回撤
     
     // 初始化通知服务
     this.notifyService = getNotifyService();
@@ -116,6 +123,25 @@ export class WaveEngine {
     console.log(`   K线周期: ${this.klineInterval}`);
     console.log(`   浪头阈值: ${this.waveThreshold}倍`);
     console.log(`   回溯周期: ${this.lookbackPeriod}根K线`);
+    console.log(`   回撤止盈: ${(this.dynamicPullback * 100).toFixed(0)}%`);
+    
+    // 显示时段和价格范围配置
+    const tradingHours = getTradingHoursInfo();
+    if (tradingHours && tradingHours.length > 0) {
+      console.log(`   ⏰ 交易时段:`);
+      tradingHours.forEach(period => {
+        console.log(`      ${period.start} - ${period.end} (${period.timezone})`);
+      });
+    } else {
+      console.log(`   ⏰ 交易时段: 全天候`);
+    }
+    
+    const priceRange = getPriceRangeInfo();
+    if (priceRange && priceRange.enabled) {
+      console.log(`   💰 价格范围: $${priceRange.min} - $${priceRange.max} (${priceRange.symbol})`);
+    } else {
+      console.log(`   💰 价格范围: 无限制`);
+    }
   }
 
   /**
@@ -139,6 +165,13 @@ export class WaveEngine {
         console.error('❌ 浪头分析失败:', error);
       });
     }, this.checkInterval);
+
+    // 启动动态回撤检查定时器 (每10秒检查一次)
+    setInterval(() => {
+      this.checkDynamicPullback().catch(error => {
+        console.error('❌ 动态回撤检查失败:', error);
+      });
+    }, 10000);
 
     // 延迟5秒后执行第一次分析
     setTimeout(() => {
@@ -276,9 +309,160 @@ export class WaveEngine {
   }
 
   /**
+   * 检查动态回撤止盈
+   */
+  private async checkDynamicPullback(): Promise<void> {
+    if (!this.isRunning) return;
+
+    const baseSnapshot = this.baseEngine.getSnapshot();
+    const position = baseSnapshot.position;
+    const hasPosition = Math.abs(position.positionAmt) > 1e-8;
+
+    // 没有持仓时重置追踪数据
+    if (!hasPosition) {
+      if (this.bestPriceAfterEntry !== null) {
+        this.bestPriceAfterEntry = null;
+        this.positionDirection = null;
+      }
+      return;
+    }
+
+    // 确定持仓方向
+    const isLong = position.positionAmt > 0;
+    const direction = isLong ? 'LONG' : 'SHORT';
+
+    // 初始化方向追踪
+    if (this.positionDirection === null) {
+      this.positionDirection = direction;
+      this.bestPriceAfterEntry = position.entryPrice;
+      console.log(`📊 开始追踪${direction === 'LONG' ? '多头' : '空头'}持仓的最佳价格: $${this.bestPriceAfterEntry.toFixed(4)}`);
+      return;
+    }
+
+    // 获取当前价格
+    const currentPrice = baseSnapshot.lastPrice;
+    if (currentPrice === null) return;
+
+    // 更新最佳价格
+    if (direction === 'LONG') {
+      // 做多：追踪最高价
+      if (this.bestPriceAfterEntry === null || currentPrice > this.bestPriceAfterEntry) {
+        const oldBest = this.bestPriceAfterEntry;
+        this.bestPriceAfterEntry = currentPrice;
+        if (oldBest !== null) {
+          const improvementPct = ((currentPrice - oldBest) / oldBest) * 100;
+          console.log(`📈 更新多头最佳价格: $${oldBest.toFixed(4)} → $${currentPrice.toFixed(4)} (+${improvementPct.toFixed(2)}%)`);
+        }
+      }
+    } else {
+      // 做空：追踪最低价
+      if (this.bestPriceAfterEntry === null || currentPrice < this.bestPriceAfterEntry) {
+        const oldBest = this.bestPriceAfterEntry;
+        this.bestPriceAfterEntry = currentPrice;
+        if (oldBest !== null) {
+          const improvementPct = ((oldBest - currentPrice) / oldBest) * 100;
+          console.log(`📉 更新空头最佳价格: $${oldBest.toFixed(4)} → $${currentPrice.toFixed(4)} (+${improvementPct.toFixed(2)}%)`);
+        }
+      }
+    }
+
+    // 检查是否触发回撤止盈
+    if (this.bestPriceAfterEntry !== null) {
+      let pullbackPct = 0;
+
+      if (direction === 'LONG') {
+        // 做多：检查从最高点回撤
+        pullbackPct = (this.bestPriceAfterEntry - currentPrice) / this.bestPriceAfterEntry;
+      } else {
+        // 做空：检查从最低点反弹
+        pullbackPct = (currentPrice - this.bestPriceAfterEntry) / this.bestPriceAfterEntry;
+      }
+
+      // 是否满足回撤条件
+      if (pullbackPct >= this.dynamicPullback) {
+        console.log(`\n🎯 触发动态回撤止盈!`);
+        console.log(`   方向: ${direction === 'LONG' ? '多头' : '空头'}`);
+        console.log(`   最佳价格: $${this.bestPriceAfterEntry.toFixed(4)}`);
+        console.log(`   当前价格: $${currentPrice.toFixed(4)}`);
+        console.log(`   回撤幅度: ${(pullbackPct * 100).toFixed(2)}% (阈值: ${(this.dynamicPullback * 100).toFixed(0)}%)`);
+
+        // 执行平仓
+        try {
+          const closeSide = isLong ? 'SELL' : 'BUY';
+          await marketClose(
+            this.exchange,
+            this.config.symbol,
+            this.openOrders,
+            this.locks,
+            this.timers,
+            this.pending,
+            closeSide,
+            Math.abs(position.positionAmt),
+            this.log
+          );
+
+          // 计算盈亏
+          const pnl = (direction === 'LONG'
+            ? currentPrice - position.entryPrice
+            : position.entryPrice - currentPrice) * Math.abs(position.positionAmt);
+
+          // 记录手续费
+          this.feeMonitor.recordTrade({
+            symbol: this.config.symbol,
+            side: closeSide,
+            quantity: Math.abs(position.positionAmt),
+            price: currentPrice,
+            orderId: `wave_pullback_${Date.now()}`
+          });
+
+          console.log(`✅ 动态回撤平仓完成: ${Math.abs(position.positionAmt)} @ $${currentPrice.toFixed(4)}`);
+          logger.writeTrade(`动态回撤平仓: ${direction === 'LONG' ? '多头' : '空头'} ${Math.abs(position.positionAmt)} @ $${currentPrice.toFixed(4)}`);
+          logger.writeTrade(`平仓${pnl > 0 ? '盈利' : '亏损'}: $${Math.abs(pnl).toFixed(4)} USDT`);
+
+          // 发送平仓通知
+          const closeSnapshot = this.baseEngine.getSnapshot();
+          this.notifyService.notifyOrderClose({
+            symbol: this.config.symbol,
+            side: closeSide,
+            quantity: Math.abs(position.positionAmt),
+            price: currentPrice,
+            pnl,
+            strategy: `Wave-Pullback-${(pullbackPct * 100).toFixed(0)}%`,
+            balance: undefined,
+            totalProfit: closeSnapshot.totalProfit,
+            totalTrades: closeSnapshot.totalTrades
+          }).catch(err => console.warn('通知发送失败:', err));
+
+          // 重置追踪数据
+          this.bestPriceAfterEntry = null;
+          this.positionDirection = null;
+
+        } catch (err) {
+          console.error('❌ 动态回撤平仓失败:', err);
+          unlockOperating(this.locks, this.timers, this.pending, 'MARKET');
+        }
+      }
+    }
+  }
+
+  /**
    * 执行浪头交易
    */
   private async executeWaveTrade(signal: 'BUY' | 'SELL', price: number): Promise<void> {
+    // 检查是否在允许交易的时间段
+    if (!isInTradingHours()) {
+      const currentTime = getCurrentTimeUTC8();
+      console.log(`⏰ 不在交易时段内，跳过交易 (当前时间: ${currentTime})`);
+      return;
+    }
+
+    // 检查价格是否在允许的范围内
+    if (!isInPriceRange(this.config.symbol, price)) {
+      const priceRange = getPriceRangeInfo();
+      console.log(`💰 价格不在允许范围内，跳过交易 (当前: $${price.toFixed(2)}, 范围: $${priceRange?.min} - $${priceRange?.max})`);
+      return;
+    }
+
     const baseSnapshot = this.baseEngine.getSnapshot();
     const position = baseSnapshot.position;
     const hasPosition = Math.abs(position.positionAmt) > 1e-8;
@@ -332,10 +516,14 @@ export class WaveEngine {
             price,
             pnl: closeSnapshot.pnl,
             strategy: 'Wave',
-            balance: closeSnapshot.position.marginBalance,
+            balance: undefined,
             totalProfit: closeSnapshot.totalProfit,
             totalTrades: closeSnapshot.totalTrades
           }).catch(err => console.warn('通知发送失败:', err));
+          
+          // 重置动态追踪数据
+          this.bestPriceAfterEntry = null;
+          this.positionDirection = null;
           
         } catch (err) {
           console.error('❌ 浪头平仓失败:', err);
@@ -376,6 +564,11 @@ export class WaveEngine {
       console.log(`✅ 浪头开仓成功: ${direction} ${this.config.tradeAmount} @ $${price.toFixed(4)}`);
       logger.writeTrade(`浪头开仓: ${direction} ${this.config.tradeAmount} @ $${price.toFixed(4)}`);
       
+      // 初始化动态回撤追踪
+      this.bestPriceAfterEntry = price;
+      this.positionDirection = signal === 'BUY' ? 'LONG' : 'SHORT';
+      console.log(`📊 开始追踪${direction}持仓的最佳价格: $${price.toFixed(4)}`);
+      
       // 发送开仓通知 (包含账户信息)
       const openSnapshot = this.baseEngine.getSnapshot();
       const leverageRatio = parseInt(process.env.LEVERAGE_RATIO || '10');
@@ -385,7 +578,7 @@ export class WaveEngine {
         quantity: this.config.tradeAmount,
         price,
         strategy: 'Wave',
-        balance: openSnapshot.position.marginBalance,
+        balance: undefined,
         leverage: leverageRatio
       }).catch(err => console.warn('通知发送失败:', err));
       

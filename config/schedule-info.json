@@ -1,0 +1,21 @@
+{
+    "check_schedule": "0 0 * * *",
+    "trading_hours": [
+        {
+            "start": "08:00",
+            "end": "12:00",
+            "timezone": "Asia/Shanghai"
+        },
+        {
+            "start": "20:00",
+            "end": "24:00",
+            "timezone": "Asia/Shanghai"
+        }
+    ],
+    "price_range": {
+        "enabled": true,
+        "min": 60000,
+        "max": 70000,
+        "symbol": "BTCUSDT"
+    }
+}

@@ -33,6 +33,7 @@ import { FeeMonitor, type FeeStats } from "../utils/fee-monitor";
 import { logger } from "../utils/logger";
 import { DynamicRiskManager, createDefaultDynamicRiskConfig, type DynamicRiskParams } from "../utils/dynamic-risk";
 import { GreedyTakeProfitManager, type GreedyProfitConfig } from "../utils/greedy-take-profit";
+import { getNotifyService, type TradeNotifyService } from "../utils/notify-service";
 
 export interface TrendEngineSnapshot {
   ready: boolean;
@@ -96,6 +97,7 @@ export class TrendEngine {
   private readonly feeMonitor: FeeMonitor;
   private readonly dynamicRiskManager: DynamicRiskManager | null = null;
   private readonly greedyTakeProfitManager!: GreedyTakeProfitManager;
+  private readonly notifyService: TradeNotifyService;
 
   private timer: ReturnType<typeof setInterval> | null = null;
   private processing = false;
@@ -262,6 +264,9 @@ export class TrendEngine {
     } else {
       this.tradeLog.push("info", "📊 使用标准止盈策略");
     }
+    
+    // 初始化通知服务
+    (this as any).notifyService = getNotifyService();
     
     this.bootstrap();
   }
@@ -961,6 +966,23 @@ export class TrendEngine {
         this.tradeLog.push("info", `📊 止盈盈利: $${totalProfit.toFixed(4)} USDT (${profitPercent.toFixed(2)}%)`);
         this.tradeLog.push("info", `📈 持仓详情: ${direction === "long" ? "多头" : "空头"} ${Math.abs(position.positionAmt)} ${this.config.symbol} (成本: $${position.entryPrice.toFixed(4)})`);
         
+        // 发送止盈通知
+        const accountSnapshot = this.accountSnapshot;
+        if (accountSnapshot) {
+          const currentPosition = getPosition(accountSnapshot, this.config.symbol);
+          this.notifyService.notifyOrderClose({
+            symbol: this.config.symbol,
+            side: direction === "long" ? "SELL" : "BUY",
+            quantity: Math.abs(position.positionAmt),
+            price: currentPrice,
+            pnl: totalProfit,
+            strategy: 'Auto TP',
+            balance: currentPosition.marginBalance,
+            totalProfit: this.totalProfit + totalProfit,
+            totalTrades: this.totalTrades + 1
+          }).catch(err => console.warn('止盈通知发送失败:', err));
+        }
+        
         // 强制退出贪婪模式
         this.greedyTakeProfitManager.forceExit();
         this.lastPositionCloseTime = Date.now();
@@ -1040,6 +1062,23 @@ export class TrendEngine {
         this.tradeLog.push("close", `⛔ 百分比止损平仓: ${direction === "long" ? "SELL" : "BUY"} @ $${currentPrice.toFixed(4)}`);
         this.tradeLog.push("info", `📊 止损亏损: $${lossAmount.toFixed(4)} USDT (${lossPercent.toFixed(2)}%)`);
         this.tradeLog.push("info", `📉 持仓详情: ${direction === "long" ? "多头" : "空头"} ${Math.abs(position.positionAmt)} ${this.config.symbol} (成本: $${position.entryPrice.toFixed(4)})`);
+        
+        // 发送止损通知
+        const accountSnapshot = this.accountSnapshot;
+        if (accountSnapshot) {
+          const currentPosition = getPosition(accountSnapshot, this.config.symbol);
+          this.notifyService.notifyOrderClose({
+            symbol: this.config.symbol,
+            side: direction === "long" ? "SELL" : "BUY",
+            quantity: Math.abs(position.positionAmt),
+            price: currentPrice,
+            pnl: lossAmount,
+            strategy: 'Auto SL',
+            balance: currentPosition.marginBalance,
+            totalProfit: this.totalProfit + lossAmount,
+            totalTrades: this.totalTrades + 1
+          }).catch(err => console.warn('止损通知发送失败:', err));
+        }
         
         // 更新平仓时间戳（高频交易控制）
         this.lastPositionCloseTime = Date.now();
