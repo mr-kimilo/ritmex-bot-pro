@@ -1,0 +1,972 @@
+{
+  "daily_results": {
+    "2026-02-22": [
+      {
+        "hour": 14,
+        "datetime": "2026-02-22 14:00:00",
+        "volume": 825.57077,
+        "price_change_pct": 0.3081783671173213,
+        "weighted_score": 0.8859959606824448,
+        "open": 67652.38,
+        "close": 67443.89,
+        "high": 67682.47,
+        "low": 67353.75
+      },
+      {
+        "hour": 13,
+        "datetime": "2026-02-22 13:00:00",
+        "volume": 679.59468,
+        "price_change_pct": 0.4060903692028944,
+        "weighted_score": 0.8455123974404755,
+        "open": 67928.23,
+        "close": 67652.38,
+        "high": 68040.8,
+        "low": 67571.08
+      },
+      {
+        "hour": 17,
+        "datetime": "2026-02-22 17:00:00",
+        "volume": 691.10182,
+        "price_change_pct": 0.36708541836824277,
+        "weighted_score": 0.8188515219235837,
+        "open": 67632.76,
+        "close": 67384.49,
+        "high": 67635.22,
+        "low": 67190.0
+      },
+      {
+        "hour": 15,
+        "datetime": "2026-02-22 15:00:00",
+        "volume": 653.6397,
+        "price_change_pct": 0.3562220387940257,
+        "weighted_score": 0.774121609417405,
+        "open": 67443.89,
+        "close": 67684.14,
+        "high": 67813.2,
+        "low": 67303.5
+      },
+      {
+        "hour": 12,
+        "datetime": "2026-02-22 12:00:00",
+        "volume": 372.42816,
+        "price_change_pct": 0.4276606981797266,
+        "weighted_score": 0.5843248006181979,
+        "open": 68219.97,
+        "close": 67928.22,
+        "high": 68232.4,
+        "low": 67871.59
+      },
+      {
+        "hour": 21,
+        "datetime": "2026-02-22 21:00:00",
+        "volume": 235.86316,
+        "price_change_pct": 0.3129296068617787,
+        "weighted_score": 0.3495808258905234,
+        "open": 67401.74,
+        "close": 67612.66,
+        "high": 67643.94,
+        "low": 67401.74
+      },
+      {
+        "hour": 23,
+        "datetime": "2026-02-22 23:00:00",
+        "volume": 418.79352,
+        "price_change_pct": 0.03363571983397508,
+        "weighted_score": 0.25089766653503953,
+        "open": 67666.16,
+        "close": 67643.4,
+        "high": 67730.98,
+        "low": 67469.58
+      },
+      {
+        "hour": 22,
+        "datetime": "2026-02-22 22:00:00",
+        "volume": 369.66378,
+        "price_change_pct": 0.07912719304343298,
+        "weighted_score": 0.24923582363510433,
+        "open": 67612.66,
+        "close": 67666.16,
+        "high": 67751.44,
+        "low": 67485.34
+      }
+    ],
+    "2026-02-23": [
+      {
+        "hour": 1,
+        "datetime": "2026-02-23 01:00:00",
+        "volume": 7324.06208,
+        "price_change_pct": 3.465393635975293,
+        "weighted_score": 1.0,
+        "open": 66740.47,
+        "close": 64427.65,
+        "high": 66740.47,
+        "low": 64290.71
+      },
+      {
+        "hour": 17,
+        "datetime": "2026-02-23 17:00:00",
+        "volume": 2524.7894,
+        "price_change_pct": 0.8435751061812322,
+        "weighted_score": 0.2715216848097048,
+        "open": 65364.66,
+        "close": 64813.26,
+        "high": 65451.01,
+        "low": 64152.04
+      },
+      {
+        "hour": 19,
+        "datetime": "2026-02-23 19:00:00",
+        "volume": 2158.00321,
+        "price_change_pct": 0.5266301841294921,
+        "weighted_score": 0.20196145420742945,
+        "open": 64635.49,
+        "close": 64295.1,
+        "high": 64855.18,
+        "low": 64048.71
+      },
+      {
+        "hour": 2,
+        "datetime": "2026-02-23 02:00:00",
+        "volume": 1843.2569,
+        "price_change_pct": 0.5524337070238772,
+        "weighted_score": 0.17774207181538473,
+        "open": 64427.64,
+        "close": 64783.56,
+        "high": 64916.85,
+        "low": 64325.98
+      },
+      {
+        "hour": 0,
+        "datetime": "2026-02-23 00:00:00",
+        "volume": 765.22691,
+        "price_change_pct": 1.3348236982209174,
+        "weighted_score": 0.17745950909953212,
+        "open": 67643.39,
+        "close": 66740.47,
+        "high": 67684.86,
+        "low": 66715.01
+      },
+      {
+        "hour": 6,
+        "datetime": "2026-02-23 06:00:00",
+        "volume": 1085.08146,
+        "price_change_pct": 1.0548801384336246,
+        "weighted_score": 0.1718486625924516,
+        "open": 65070.9,
+        "close": 65757.32,
+        "high": 65802.09,
+        "low": 65033.9
+      },
+      {
+        "hour": 9,
+        "datetime": "2026-02-23 09:00:00",
+        "volume": 974.96031,
+        "price_change_pct": 1.109180095632469,
+        "weighted_score": 0.16876776759283982,
+        "open": 65676.44,
+        "close": 66404.91,
+        "high": 66456.5,
+        "low": 65672.76
+      },
+      {
+        "hour": 16,
+        "datetime": "2026-02-23 16:00:00",
+        "volume": 1502.46383,
+        "price_change_pct": 0.44996885475350223,
+        "weighted_score": 0.1359847126925012,
+        "open": 65660.1,
+        "close": 65364.65,
+        "high": 65724.28,
+        "low": 65178.83
+      }
+    ],
+    "2026-02-24": [
+      {
+        "hour": 1,
+        "datetime": "2026-02-24 01:00:00",
+        "volume": 2402.75927,
+        "price_change_pct": 1.202853279155278,
+        "weighted_score": 1.0,
+        "open": 64941.42,
+        "close": 64160.27,
+        "high": 64941.42,
+        "low": 63433.84
+      },
+      {
+        "hour": 4,
+        "datetime": "2026-02-24 04:00:00",
+        "volume": 2096.9105,
+        "price_change_pct": 0.3407001532026483,
+        "weighted_score": 0.6265078027409756,
+        "open": 63595.51,
+        "close": 63378.84,
+        "high": 63628.52,
+        "low": 62868.69
+      },
+      {
+        "hour": 13,
+        "datetime": "2026-02-24 13:00:00",
+        "volume": 2362.19948,
+        "price_change_pct": 0.10964118239693804,
+        "weighted_score": 0.6249424727674611,
+        "open": 62969.04,
+        "close": 62900.0,
+        "high": 63100.0,
+        "low": 62510.28
+      },
+      {
+        "hour": 14,
+        "datetime": "2026-02-24 14:00:00",
+        "volume": 1408.18955,
+        "price_change_pct": 0.8807311795339872,
+        "weighted_score": 0.6106767537773968,
+        "open": 62900.01,
+        "close": 63453.99,
+        "high": 63834.21,
+        "low": 62762.03
+      },
+      {
+        "hour": 3,
+        "datetime": "2026-02-24 03:00:00",
+        "volume": 1312.76931,
+        "price_change_pct": 0.8022018474554606,
+        "weighted_score": 0.5574870040213369,
+        "open": 64109.8,
+        "close": 63595.51,
+        "high": 64109.8,
+        "low": 63342.9
+      },
+      {
+        "hour": 15,
+        "datetime": "2026-02-24 15:00:00",
+        "volume": 1127.10688,
+        "price_change_pct": 0.8194440066820077,
+        "weighted_score": 0.5105406854737038,
+        "open": 63454.0,
+        "close": 63973.97,
+        "high": 64031.76,
+        "low": 63300.0
+      },
+      {
+        "hour": 16,
+        "datetime": "2026-02-24 16:00:00",
+        "volume": 1423.20973,
+        "price_change_pct": 0.4557165272506003,
+        "weighted_score": 0.4735994689802241,
+        "open": 63973.98,
+        "close": 64265.52,
+        "high": 64428.9,
+        "low": 63689.54
+      },
+      {
+        "hour": 5,
+        "datetime": "2026-02-24 05:00:00",
+        "volume": 1274.07037,
+        "price_change_pct": 0.4323998356549215,
+        "weighted_score": 0.42352838225859496,
+        "open": 63378.84,
+        "close": 63104.79,
+        "high": 63551.58,
+        "low": 62700.8
+      }
+    ],
+    "2026-02-25": [
+      {
+        "hour": 1,
+        "datetime": "2026-02-25 01:00:00",
+        "volume": 2840.08056,
+        "price_change_pct": 2.6040926260142374,
+        "weighted_score": 1.0,
+        "open": 64224.29,
+        "close": 65896.75,
+        "high": 66300.0,
+        "low": 64145.2
+      },
+      {
+        "hour": 15,
+        "datetime": "2026-02-25 15:00:00",
+        "volume": 2522.90832,
+        "price_change_pct": 0.6556952117705598,
+        "weighted_score": 0.623929828683081,
+        "open": 66973.19,
+        "close": 67412.33,
+        "high": 67578.0,
+        "low": 66715.13
+      },
+      {
+        "hour": 16,
+        "datetime": "2026-02-25 16:00:00",
+        "volume": 2059.42933,
+        "price_change_pct": 1.312860913257397,
+        "weighted_score": 0.6164265234924563,
+        "open": 67412.32,
+        "close": 68297.35,
+        "high": 68332.0,
+        "low": 67404.0
+      },
+      {
+        "hour": 14,
+        "datetime": "2026-02-25 14:00:00",
+        "volume": 2180.16784,
+        "price_change_pct": 1.093713183200909,
+        "weighted_score": 0.6109639164863583,
+        "open": 66248.63,
+        "close": 66973.2,
+        "high": 67009.78,
+        "low": 66202.66
+      },
+      {
+        "hour": 17,
+        "datetime": "2026-02-25 17:00:00",
+        "volume": 2463.18666,
+        "price_change_pct": 0.5517783632893388,
+        "weighted_score": 0.5937913474769787,
+        "open": 68297.35,
+        "close": 68674.2,
+        "high": 68879.96,
+        "low": 68016.53
+      },
+      {
+        "hour": 18,
+        "datetime": "2026-02-25 18:00:00",
+        "volume": 2105.00773,
+        "price_change_pct": 0.9521334067233544,
+        "weighted_score": 0.5713639566622657,
+        "open": 68674.2,
+        "close": 69328.07,
+        "high": 69550.0,
+        "low": 68373.33
+      },
+      {
+        "hour": 13,
+        "datetime": "2026-02-25 13:00:00",
+        "volume": 1860.04287,
+        "price_change_pct": 0.27195835138265123,
+        "weighted_score": 0.4084650789387372,
+        "open": 66068.94,
+        "close": 66248.62,
+        "high": 66684.1,
+        "low": 66025.39
+      },
+      {
+        "hour": 12,
+        "datetime": "2026-02-25 12:00:00",
+        "volume": 1316.71816,
+        "price_change_pct": 0.9764627990446001,
+        "weighted_score": 0.38947984463507646,
+        "open": 65430.04,
+        "close": 66068.94,
+        "high": 66240.0,
+        "low": 65324.62
+      }
+    ],
+    "2026-02-26": [
+      {
+        "hour": 16,
+        "datetime": "2026-02-26 16:00:00",
+        "volume": 2050.20093,
+        "price_change_pct": 1.0959158232168786,
+        "weighted_score": 0.9848090256781801,
+        "open": 67382.0,
+        "close": 66643.55,
+        "high": 67566.85,
+        "low": 66500.0
+      },
+      {
+        "hour": 15,
+        "datetime": "2026-02-26 15:00:00",
+        "volume": 2095.8814,
+        "price_change_pct": 0.4651469218157576,
+        "weighted_score": 0.7669233375132017,
+        "open": 67696.89,
+        "close": 67382.0,
+        "high": 67743.36,
+        "low": 66761.16
+      },
+      {
+        "hour": 9,
+        "datetime": "2026-02-26 09:00:00",
+        "volume": 1095.31619,
+        "price_change_pct": 0.9350590105071129,
+        "weighted_score": 0.6078249659923273,
+        "open": 67954.0,
+        "close": 68589.41,
+        "high": 68644.59,
+        "low": 67933.25
+      },
+      {
+        "hour": 14,
+        "datetime": "2026-02-26 14:00:00",
+        "volume": 1769.26733,
+        "price_change_pct": 0.3057196974494072,
+        "weighted_score": 0.599398031731456,
+        "open": 67905.34,
+        "close": 67697.74,
+        "high": 68272.21,
+        "low": 67264.22
+      },
+      {
+        "hour": 18,
+        "datetime": "2026-02-26 18:00:00",
+        "volume": 1058.47196,
+        "price_change_pct": 0.7238562971741815,
+        "weighted_score": 0.5175305388041372,
+        "open": 66826.8,
+        "close": 67310.53,
+        "high": 67373.9,
+        "low": 66575.73
+      },
+      {
+        "hour": 0,
+        "datetime": "2026-02-26 00:00:00",
+        "volume": 1134.56842,
+        "price_change_pct": 0.5117811897504497,
+        "weighted_score": 0.464472014890859,
+        "open": 67988.04,
+        "close": 68335.99,
+        "high": 68539.17,
+        "low": 67727.52
+      },
+      {
+        "hour": 19,
+        "datetime": "2026-02-26 19:00:00",
+        "volume": 1235.95013,
+        "price_change_pct": 0.4140362585170586,
+        "weighted_score": 0.4620684335445959,
+        "open": 67310.53,
+        "close": 67589.22,
+        "high": 67903.12,
+        "low": 67285.99
+      },
+      {
+        "hour": 7,
+        "datetime": "2026-02-26 07:00:00",
+        "volume": 840.14406,
+        "price_change_pct": 0.515879680389585,
+        "weighted_score": 0.3680760605827296,
+        "open": 68176.75,
+        "close": 67825.04,
+        "high": 68290.18,
+        "low": 67817.87
+      }
+    ],
+    "2026-02-27": [
+      {
+        "hour": 10,
+        "datetime": "2026-02-27 10:00:00",
+        "volume": 1414.83211,
+        "price_change_pct": 1.1146937483557413,
+        "weighted_score": 0.8320245548762804,
+        "open": 67355.72,
+        "close": 66604.91,
+        "high": 67416.78,
+        "low": 66574.0
+      },
+      {
+        "hour": 9,
+        "datetime": "2026-02-27 09:00:00",
+        "volume": 1377.2902,
+        "price_change_pct": 0.8399109328131673,
+        "weighted_score": 0.7160670820910091,
+        "open": 67926.25,
+        "close": 67355.73,
+        "high": 68149.93,
+        "low": 67284.22
+      },
+      {
+        "hour": 12,
+        "datetime": "2026-02-27 12:00:00",
+        "volume": 1855.03329,
+        "price_change_pct": 0.3009058782200891,
+        "weighted_score": 0.699010161869649,
+        "open": 66126.99,
+        "close": 65928.01,
+        "high": 66217.42,
+        "low": 65734.71
+      },
+      {
+        "hour": 11,
+        "datetime": "2026-02-27 11:00:00",
+        "volume": 1399.59256,
+        "price_change_pct": 0.7175297913516708,
+        "weighted_score": 0.6793131645517682,
+        "open": 66604.9,
+        "close": 66126.99,
+        "high": 66778.68,
+        "low": 65960.01
+      },
+      {
+        "hour": 16,
+        "datetime": "2026-02-27 16:00:00",
+        "volume": 1135.56487,
+        "price_change_pct": 0.938325511306377,
+        "weighted_score": 0.6602275092288838,
+        "open": 66095.4,
+        "close": 65475.21,
+        "high": 66121.03,
+        "low": 65462.93
+      },
+      {
+        "hour": 14,
+        "datetime": "2026-02-27 14:00:00",
+        "volume": 1404.23206,
+        "price_change_pct": 0.5778735803460306,
+        "weighted_score": 0.6294299081840324,
+        "open": 66270.55,
+        "close": 65887.59,
+        "high": 66334.87,
+        "low": 65686.64
+      },
+      {
+        "hour": 13,
+        "datetime": "2026-02-27 13:00:00",
+        "volume": 1278.55317,
+        "price_change_pct": 0.5195667213374228,
+        "weighted_score": 0.5599068275650443,
+        "open": 65928.01,
+        "close": 66270.55,
+        "high": 66344.9,
+        "low": 65649.34
+      },
+      {
+        "hour": 17,
+        "datetime": "2026-02-27 17:00:00",
+        "volume": 1265.39709,
+        "price_change_pct": 0.3481928503933064,
+        "weighted_score": 0.4915018114924856,
+        "open": 65475.21,
+        "close": 65703.19,
+        "high": 65765.06,
+        "low": 65113.72
+      }
+    ],
+    "2026-02-28": [
+      {
+        "hour": 6,
+        "datetime": "2026-02-28 06:00:00",
+        "volume": 3175.19445,
+        "price_change_pct": 3.6209524381611278,
+        "weighted_score": 1.0,
+        "open": 65591.03,
+        "close": 63216.01,
+        "high": 65591.04,
+        "low": 63030.0
+      },
+      {
+        "hour": 13,
+        "datetime": "2026-02-28 13:00:00",
+        "volume": 1748.13055,
+        "price_change_pct": 1.7015120003724034,
+        "weighted_score": 0.4933716223180979,
+        "open": 64017.18,
+        "close": 65106.44,
+        "high": 65216.97,
+        "low": 63888.89
+      },
+      {
+        "hour": 7,
+        "datetime": "2026-02-28 07:00:00",
+        "volume": 2127.97927,
+        "price_change_pct": 0.9649296119764564,
+        "weighted_score": 0.48625444465965284,
+        "open": 63216.01,
+        "close": 63826.0,
+        "high": 64327.22,
+        "low": 63038.0
+      },
+      {
+        "hour": 10,
+        "datetime": "2026-02-28 10:00:00",
+        "volume": 1633.42712,
+        "price_change_pct": 0.5526987341056252,
+        "weighted_score": 0.33946854019392564,
+        "open": 63658.55,
+        "close": 64010.39,
+        "high": 64053.93,
+        "low": 63452.64
+      },
+      {
+        "hour": 14,
+        "datetime": "2026-02-28 14:00:00",
+        "volume": 1331.97244,
+        "price_change_pct": 1.0303741027194642,
+        "weighted_score": 0.33295243479500597,
+        "open": 65106.45,
+        "close": 64435.61,
+        "high": 65360.51,
+        "low": 64278.5
+      },
+      {
+        "hour": 22,
+        "datetime": "2026-02-28 22:00:00",
+        "volume": 1310.09118,
+        "price_change_pct": 0.5701312721221733,
+        "weighted_score": 0.2761562548445133,
+        "open": 66723.23,
+        "close": 67103.64,
+        "high": 67760.0,
+        "low": 66608.82
+      },
+      {
+        "hour": 19,
+        "datetime": "2026-02-28 19:00:00",
+        "volume": 1072.73124,
+        "price_change_pct": 0.6830033394612061,
+        "weighted_score": 0.24106779547856372,
+        "open": 65911.83,
+        "close": 66362.01,
+        "high": 66666.65,
+        "low": 65602.65
+      },
+      {
+        "hour": 8,
+        "datetime": "2026-02-28 08:00:00",
+        "volume": 1118.13838,
+        "price_change_pct": 0.5526118748804353,
+        "weighted_score": 0.23539851573505882,
+        "open": 63825.99,
+        "close": 63473.28,
+        "high": 63877.09,
+        "low": 63411.39
+      }
+    ],
+    "2026-03-01": [
+      {
+        "hour": 1,
+        "datetime": "2026-03-01 01:00:00",
+        "volume": 1630.19028,
+        "price_change_pct": 0.8205710654787578,
+        "weighted_score": 0.902397179117066,
+        "open": 66791.29,
+        "close": 67339.36,
+        "high": 67703.32,
+        "low": 66042.72
+      },
+      {
+        "hour": 2,
+        "datetime": "2026-03-01 02:00:00",
+        "volume": 1861.8227,
+        "price_change_pct": 0.4177200377312668,
+        "weighted_score": 0.7821779100789156,
+        "open": 67339.36,
+        "close": 67620.65,
+        "high": 68199.99,
+        "low": 67339.36
+      },
+      {
+        "hour": 6,
+        "datetime": "2026-03-01 06:00:00",
+        "volume": 1159.96329,
+        "price_change_pct": 0.5430059525578772,
+        "weighted_score": 0.5541780720926336,
+        "open": 67292.08,
+        "close": 66926.68,
+        "high": 67345.8,
+        "low": 66749.35
+      },
+      {
+        "hour": 7,
+        "datetime": "2026-03-01 07:00:00",
+        "volume": 688.81162,
+        "price_change_pct": 0.26796484332333853,
+        "weighted_score": 0.20693406535487363,
+        "open": 66926.69,
+        "close": 67106.03,
+        "high": 67235.72,
+        "low": 66784.58
+      },
+      {
+        "hour": 4,
+        "datetime": "2026-03-01 04:00:00",
+        "volume": 631.60541,
+        "price_change_pct": 0.23060002820650993,
+        "weighted_score": 0.16262591168385504,
+        "open": 67502.16,
+        "close": 67346.5,
+        "high": 67612.14,
+        "low": 67079.36
+      },
+      {
+        "hour": 0,
+        "datetime": "2026-03-01 00:00:00",
+        "volume": 560.35194,
+        "price_change_pct": 0.2717054537885735,
+        "weighted_score": 0.15482763624631196,
+        "open": 66973.26,
+        "close": 66791.29,
+        "high": 67121.8,
+        "low": 66620.5
+      },
+      {
+        "hour": 3,
+        "datetime": "2026-03-01 03:00:00",
+        "volume": 637.99716,
+        "price_change_pct": 0.17522753774178554,
+        "weighted_score": 0.1353792200301439,
+        "open": 67620.65,
+        "close": 67502.16,
+        "high": 67813.33,
+        "low": 67400.0
+      },
+      {
+        "hour": 5,
+        "datetime": "2026-03-01 05:00:00",
+        "volume": 437.89406,
+        "price_change_pct": 0.08079113242708008,
+        "weighted_score": 0.0,
+        "open": 67346.5,
+        "close": 67292.09,
+        "high": 67574.65,
+        "low": 67200.0
+      }
+    ]
+  },
+  "overall_patterns": {
+    "hourly_statistics": {
+      "1": {
+        "avg_score": 0.6208,
+        "std_score": 0.4489,
+        "count": 7,
+        "avg_volume": 2271.75,
+        "avg_price_change_pct": 1.2384
+      },
+      "14": {
+        "avg_score": 0.5348,
+        "std_score": 0.2585,
+        "count": 7,
+        "avg_volume": 1413.0209,
+        "avg_price_change_pct": 0.6447
+      },
+      "15": {
+        "avg_score": 0.4732,
+        "std_score": 0.2709,
+        "count": 7,
+        "avg_volume": 1335.8998,
+        "avg_price_change_pct": 0.5201
+      },
+      "13": {
+        "avg_score": 0.4651,
+        "std_score": 0.2559,
+        "count": 7,
+        "avg_volume": 1347.8432,
+        "avg_price_change_pct": 0.5175
+      },
+      "16": {
+        "avg_score": 0.4493,
+        "std_score": 0.3309,
+        "count": 7,
+        "avg_volume": 1281.4828,
+        "avg_price_change_pct": 0.6742
+      },
+      "17": {
+        "avg_score": 0.4041,
+        "std_score": 0.2421,
+        "count": 7,
+        "avg_volume": 1349.0302,
+        "avg_price_change_pct": 0.4274
+      },
+      "12": {
+        "avg_score": 0.3129,
+        "std_score": 0.255,
+        "count": 7,
+        "avg_volume": 865.3336,
+        "avg_price_change_pct": 0.3816
+      },
+      "6": {
+        "avg_score": 0.3128,
+        "std_score": 0.3496,
+        "count": 7,
+        "avg_volume": 1072.8848,
+        "avg_price_change_pct": 0.8238
+      },
+      "18": {
+        "avg_score": 0.3104,
+        "std_score": 0.1792,
+        "count": 7,
+        "avg_volume": 969.1684,
+        "avg_price_change_pct": 0.5215
+      },
+      "9": {
+        "avg_score": 0.2861,
+        "std_score": 0.2613,
+        "count": 7,
+        "avg_volume": 794.3897,
+        "avg_price_change_pct": 0.5136
+      },
+      "4": {
+        "avg_score": 0.247,
+        "std_score": 0.2251,
+        "count": 7,
+        "avg_volume": 923.2154,
+        "avg_price_change_pct": 0.2581
+      },
+      "7": {
+        "avg_score": 0.2468,
+        "std_score": 0.1406,
+        "count": 7,
+        "avg_volume": 1021.9637,
+        "avg_price_change_pct": 0.3541
+      },
+      "10": {
+        "avg_score": 0.246,
+        "std_score": 0.2849,
+        "count": 7,
+        "avg_volume": 784.7437,
+        "avg_price_change_pct": 0.3747
+      },
+      "19": {
+        "avg_score": 0.2444,
+        "std_score": 0.1433,
+        "count": 7,
+        "avg_volume": 1133.7901,
+        "avg_price_change_pct": 0.3098
+      },
+      "2": {
+        "avg_score": 0.2293,
+        "std_score": 0.2527,
+        "count": 7,
+        "avg_volume": 1008.2877,
+        "avg_price_change_pct": 0.2139
+      },
+      "11": {
+        "avg_score": 0.2053,
+        "std_score": 0.2294,
+        "count": 7,
+        "avg_volume": 711.1152,
+        "avg_price_change_pct": 0.2545
+      },
+      "8": {
+        "avg_score": 0.1891,
+        "std_score": 0.0776,
+        "count": 7,
+        "avg_volume": 719.3612,
+        "avg_price_change_pct": 0.384
+      },
+      "3": {
+        "avg_score": 0.1859,
+        "std_score": 0.1826,
+        "count": 7,
+        "avg_volume": 700.898,
+        "avg_price_change_pct": 0.3947
+      },
+      "21": {
+        "avg_score": 0.1786,
+        "std_score": 0.1552,
+        "count": 7,
+        "avg_volume": 640.7003,
+        "avg_price_change_pct": 0.2867
+      },
+      "0": {
+        "avg_score": 0.1783,
+        "std_score": 0.1449,
+        "count": 7,
+        "avg_volume": 569.6375,
+        "avg_price_change_pct": 0.4727
+      },
+      "22": {
+        "avg_score": 0.1764,
+        "std_score": 0.1074,
+        "count": 7,
+        "avg_volume": 788.2609,
+        "avg_price_change_pct": 0.2904
+      },
+      "20": {
+        "avg_score": 0.1511,
+        "std_score": 0.0613,
+        "count": 7,
+        "avg_volume": 707.8228,
+        "avg_price_change_pct": 0.2863
+      },
+      "5": {
+        "avg_score": 0.141,
+        "std_score": 0.1519,
+        "count": 7,
+        "avg_volume": 708.1939,
+        "avg_price_change_pct": 0.3038
+      },
+      "23": {
+        "avg_score": 0.1192,
+        "std_score": 0.1042,
+        "count": 7,
+        "avg_volume": 479.6795,
+        "avg_price_change_pct": 0.224
+      }
+    },
+    "top_trading_hours": [
+      1,
+      14,
+      15,
+      13,
+      16,
+      17,
+      12,
+      6
+    ],
+    "top_hours_details": {
+      "1": {
+        "avg_score": 0.6208,
+        "std_score": 0.4489,
+        "count": 7,
+        "avg_volume": 2271.75,
+        "avg_price_change_pct": 1.2384
+      },
+      "14": {
+        "avg_score": 0.5348,
+        "std_score": 0.2585,
+        "count": 7,
+        "avg_volume": 1413.0209,
+        "avg_price_change_pct": 0.6447
+      },
+      "15": {
+        "avg_score": 0.4732,
+        "std_score": 0.2709,
+        "count": 7,
+        "avg_volume": 1335.8998,
+        "avg_price_change_pct": 0.5201
+      },
+      "13": {
+        "avg_score": 0.4651,
+        "std_score": 0.2559,
+        "count": 7,
+        "avg_volume": 1347.8432,
+        "avg_price_change_pct": 0.5175
+      },
+      "16": {
+        "avg_score": 0.4493,
+        "std_score": 0.3309,
+        "count": 7,
+        "avg_volume": 1281.4828,
+        "avg_price_change_pct": 0.6742
+      },
+      "17": {
+        "avg_score": 0.4041,
+        "std_score": 0.2421,
+        "count": 7,
+        "avg_volume": 1349.0302,
+        "avg_price_change_pct": 0.4274
+      },
+      "12": {
+        "avg_score": 0.3129,
+        "std_score": 0.255,
+        "count": 7,
+        "avg_volume": 865.3336,
+        "avg_price_change_pct": 0.3816
+      },
+      "6": {
+        "avg_score": 0.3128,
+        "std_score": 0.3496,
+        "count": 7,
+        "avg_volume": 1072.8848,
+        "avg_price_change_pct": 0.8238
+      }
+    }
+  },
+  "analysis_config": {
+    "symbol": "BTC/USDT",
+    "timeframe": "1h",
+    "days": 7,
+    "volume_weight": 0.6,
+    "price_change_weight": 0.4,
+    "top_hours_per_day": 8
+  }
+}

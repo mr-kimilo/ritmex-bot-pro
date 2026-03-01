@@ -2,20 +2,42 @@
     "check_schedule": "0 0 * * *",
     "trading_hours": [
         {
-            "start": "08:00",
-            "end": "12:00",
-            "timezone": "Asia/Shanghai"
+            "start": "01:00",
+            "end": "02:00",
+            "timezone": "Asia/Shanghai",
+            "description": "凌晨活跃时段"
         },
         {
-            "start": "20:00",
-            "end": "24:00",
-            "timezone": "Asia/Shanghai"
+            "start": "06:00",
+            "end": "07:00",
+            "timezone": "Asia/Shanghai",
+            "description": "早间活跃时段"
+        },
+        {
+            "start": "12:00",
+            "end": "18:00",
+            "timezone": "Asia/Shanghai",
+            "description": "下午活跃时段"
         }
     ],
+    "wave_mode": {
+        "enabled": true,
+        "check_interval_minutes": 2,
+        "lookback_periods": 5,
+        "volume_threshold_multiplier": 3.5,
+        "price_change_threshold_multiplier": 3.5,
+        "timeframe": "15m",
+        "dynamic_take_profit": {
+            "enabled": true,
+            "drawback_percentage": 20,
+            "description": "动态止盈：回撤20%时平仓"
+        }
+    },
     "price_range": {
         "enabled": true,
-        "min": 60000,
-        "max": 70000,
-        "symbol": "BTCUSDT"
+        "min": 64000,
+        "max": 69000,
+        "symbol": "BTCUSDT",
+        "description": "浪头模式开仓价格范围"
     }
 }
